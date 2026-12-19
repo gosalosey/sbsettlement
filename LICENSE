@@ -1,0 +1,19 @@
+Settlement Builder for VORP - License
+Copyright (c) 2026 the Settlement Builder author. All rights reserved.
+
+You may:
+- download this script and its building models for free, and use them on RedM servers you run;
+- change the settings in sb_settlement/config.lua, and the item entries in install/items.sql,
+  to suit your server.
+
+You may not, without written permission from the author:
+- change any other part of the script or the models, or share a changed version;
+- re-upload or share copies of it anywhere else (share the link to the GitHub page instead);
+- sell it, or include it in anything that is sold;
+- remove the credits or claim it as your own work.
+
+The public domain and CC0 materials named under "Credits" in README.md, and anything belonging to
+the game or to other projects, stay under their own terms. This license does not limit them.
+
+The script is provided as it is, without any warranty. The author is not responsible for any
+damage or loss that comes from using it.
