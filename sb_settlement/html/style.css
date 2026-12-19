@@ -1,0 +1,33 @@
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: Georgia, "Times New Roman", serif; color: #2b1c0f; font-size: 1.75vh; }
+.hidden { display: none !important; }
+.paper { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2.6vh 3vh;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,248,222,.65), transparent 60%), radial-gradient(ellipse at 85% 90%, rgba(120,80,35,.28), transparent 50%), #dcc99d;
+  border: .25vh solid #5b4226; outline: .9vh solid #3a2413; box-shadow: 0 2vh 6vh rgba(0,0,0,.7), inset 0 0 9vh rgba(98,62,24,.42); }
+h1, h2 { font-weight: bold; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+h1 { font-size: 3vh; } h2 { font-size: 1.9vh; margin: 1.8vh 0 .8vh; text-align: left; letter-spacing: .08em; border-bottom: .15vh solid #7c5d36; padding-bottom: .4vh; }
+header { border-bottom: .4vh double #5b4226; padding-bottom: 1.2vh; text-align: center; }
+#free { color: #7c1f12; font-style: italic; margin-top: .4vh; }
+#book { width: min(118vh, 94vw); height: 78vh; display: flex; flex-direction: column; }
+#tabs { display: flex; gap: .6vh; margin: 1.4vh 0; flex-wrap: wrap; }
+button { font: inherit; color: #2b1c0f; background: rgba(255,246,216,.4); border: .15vh solid #7c5d36; padding: .75vh 1.5vh; cursor: pointer; }
+button:hover { background: #4a2f18; color: #f0e2bd; } button:hover small, button:hover em { color: #f0e2bd; }
+button.on { background: #4a2f18; color: #f0e2bd; } button.bad { border-color: #7c1f12; color: #7c1f12; } button.bad:hover { background: #7c1f12; color: #f6e7c4; }
+#cards { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(25vh, 1fr)); gap: 1.2vh; align-content: start; padding-right: .6vh; }
+#cards::-webkit-scrollbar, #ledger::-webkit-scrollbar { width: .9vh; } #cards::-webkit-scrollbar-thumb, #ledger::-webkit-scrollbar-thumb { background: #7c5d36; }
+.card { border: .15vh solid #8a6a40; background: rgba(255,246,216,.35); padding: 1vh; cursor: pointer; display: flex; flex-direction: column; min-height: 25vh; }
+.card:hover { background: rgba(255,250,230,.8); border-color: #3a2413; }
+.card .pic { height: 14vh; background: center/contain no-repeat; display: flex; align-items: center; justify-content: center; color: #8a6a40; font-style: italic; filter: sepia(.25); }
+.card b { text-align: center; margin: .5vh 0; font-size: 1.85vh; }
+.card.poor { opacity: .72; }
+.cost { display: flex; flex-wrap: wrap; gap: .3vh 1.1vh; justify-content: center; font-size: 1.5vh; } .cost .no { color: #8f1d10; font-weight: bold; } .cost .got { color: #33521d; }
+#where { margin-top: 1.2vh; font-size: 1.5vh; text-align: center; }
+footer { margin-top: 1.2vh; border-top: .15vh solid #7c5d36; padding-top: .9vh; font-size: 1.5vh; display: flex; justify-content: space-between; }
+#ledger { width: min(74vh, 92vw); max-height: 86vh; overflow-y: auto; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 1.2vh; padding: .6vh 0; border-bottom: .1vh dotted #8a6a40; }
+.msg { background: rgba(74,47,24,.9); color: #f0e2bd; padding: .9vh 1.4vh; margin-top: 1.2vh; text-align: center; }
+.bar { height: 1.2vh; border: .15vh solid #5b4226; background: rgba(60,36,19,.25); margin: .8vh 0; } .bar i { display: block; height: 100%; background: #5d7a34; } .bar i.low { background: #9c3a1c; }
+.low { color: #8f1d10; font-weight: bold; } .acts { display: flex; flex-wrap: wrap; gap: .8vh; margin-top: 1.6vh; } small { font-size: 1.45vh; color: #5b4226; }
+#piece { width: 46vh; left: 66%; } #piece button { display: block; width: 100%; text-align: left; margin-top: .7vh; } #piece h1 { font-size: 2.2vh; } #piece em { float: right; font-size: 1.5vh; color: #5b4226; }
+#hint { position: absolute; left: 50%; bottom: 3.2vh; transform: translateX(-50%); background: rgba(24,15,8,.82); color: #ecdcb4; border-top: .2vh solid #b08d55; border-bottom: .2vh solid #b08d55; padding: 1vh 2.4vh; text-align: center; max-width: 96vw; }
+#hint b { font-size: 2vh; letter-spacing: .06em; } #hint .warn { color: #f0926f; } #hint .ok { color: #b9d68a; } #hint div { margin-top: .6vh; font-size: 1.5vh; } #hint kbd { font: inherit; border: .12vh solid #b08d55; padding: 0 .6vh; margin: 0 .35vh 0 1.1vh; border-radius: .3vh; color: #fff4d4; }
