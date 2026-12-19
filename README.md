@@ -114,7 +114,7 @@ exports.sb_settlement:PenAt(coords)                -- the ready-made pen around 
 
 ## License
 
-Free to download and use on your own server. You may change the settings in `config.lua`. Please do not change the rest, re-upload it or sell it; share the link to this page instead. The full terms are in [LICENSE](LICENSE).
+Free to download and use on your own server. You may edit it to suit your server. Please do not re-upload it or sell it, changed or not; share the link to this page instead. The full terms are in [LICENSE](LICENSE).
 
 ## Credits
 
