@@ -610,7 +610,7 @@ local function startPen(key)
                     local town = Rules.inTown(Config.NoBuild, spot)
                     if town then note = 'Too close to ' .. town
                     elseif l and not mine[l.id] then note = 'Claimed by someone else'
-                    elseif (l and l.id) ~= (here and here.id) then note = note or 'Part of it is off your claim'
+                    elseif (l == nil) ~= (here == nil) then note = note or 'Part of it sticks out past your claimed land'
                     elseif math.abs(heights[i] - z) > 7.0 then note = note or 'The land is too uneven here' end
                     SetEntityCoordsNoOffset(ghosts[i], q.x, q.y, heights[i], false, false, false)
                     SetEntityHeading(ghosts[i], q.heading)

@@ -434,34 +434,37 @@ local function placePen(src, key, x, y, z, h, heights)
     local at = { x = x, y = y, z = z }
     h = h % 360.0
     if not near(src, at, Config.Placement.maxDistance + 4.0) then return tell(src, 'Too far away to build there.') end
-    local parts, claim = Rules.penParts(conf.pen, at, h), nil
+    local parts, claim, adds = Rules.penParts(conf.pen, at, h), nil, {}
     for i, q in ipairs(parts) do
         local hz = heights[q.on or i]
         if type(hz) ~= 'number' or hz ~= hz or math.abs(hz - z) > 8.0 then return tell(src, 'The land is too uneven here for a pen.') end
         q.coords = { x = q.x, y = q.y, z = hz + 0.0 }
         local ok, c = mayBuildAt(src, cid, Config.Pieces[q.piece], q.coords)
         if not ok then return tell(src, c) end
-        if i == 1 then claim = c elseif claim ~= c then return tell(src, 'The whole pen has to fit on your claim.') end
+        -- claims next to each other may share a pen: each fence belongs to the claim it stands on
+        if i == 1 then claim = c elseif (claim == nil) ~= (c == nil) then return tell(src, 'Part of the pen sticks out past your claimed land. Move it further in, or turn it.') end
+        q.claim = c and c.id or nil
+        if c then adds[c.id] = (adds[c.id] or 0) + 1 end
         for _, p in pairs(pieces) do
             if Rules.clash(Config.Pieces, q.piece, q.coords, q.heading, p) then return tell(src, 'A fence already stands where part of the pen would go.') end
         end
     end
-    if claim then
-        local _, total = countPieces(claim.id)
-        if total + #parts > Config.Claim.maxPieces then return tell(src, ('That is too much for this claim: %d pieces at most.'):format(Config.Claim.maxPieces)) end
+    for id, more in pairs(adds) do
+        local _, total = countPieces(id)
+        if total + more > Config.Claim.maxPieces then return tell(src, ('That is too much for this claim: %d pieces at most.'):format(Config.Claim.maxPieces)) end
     end
     local why = missingText(src, conf.cost)
     if why then return tell(src, why) end
     if not pay(src, conf.cost) then return tell(src, 'You do not have the materials.') end
-    local t, claimId, made = os.time(), claim and claim.id or nil, {}
+    local t, made = os.time(), {}
     local saved, pen = pcall(MySQL.insert.await, 'INSERT INTO sb_settlement_pens (kind, x, y, z, heading) VALUES (?,?,?,?,?)', { key, x, y, z, h })
     if saved and pen then
         for _, q in ipairs(parts) do
             local c, id = Config.Pieces[q.piece], nil
             saved, id = pcall(MySQL.insert.await, 'INSERT INTO sb_settlement_pieces (claim_id, owner, piece, x, y, z, heading, health, created, pen) VALUES (NULLIF(?, 0),?,?,?,?,?,?,?,?,?)',
-                { claimId or 0, cid, q.piece, q.coords.x, q.coords.y, q.coords.z, q.heading, c.health, t, pen })
+                { q.claim or 0, cid, q.piece, q.coords.x, q.coords.y, q.coords.z, q.heading, c.health, t, pen })
             if not saved or not id then saved = false; break end
-            made[#made + 1] = { id = id, claim = claimId, owner = cid, piece = q.piece, coords = q.coords, heading = q.heading, open = false,
+            made[#made + 1] = { id = id, claim = q.claim, owner = cid, piece = q.piece, coords = q.coords, heading = q.heading, open = false,
                 health = c.health, max = c.health, material = c.material, created = t, pen = pen }
         end
     end
